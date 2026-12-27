@@ -1,2 +1,2 @@
-# schuelerpraktikum-finder
-Automated internship discovery platform for German secondary school students.
+# Schülerpraktikum Finder
+Independent student project. A static website that searches public internship listings from the Bundesagentur für Arbeit via a community-documented endpoint. Not affiliated with the agency. Check the source's terms and permitted use before publishing. The endpoint is not a guaranteed official API and may change or block requests. Results are search candidates, not verified eligibility. Only the first two pages per city are searched. A failed or empty run preserves the previous data; check the Actions logs and displayed timestamp. No personal data is collected. Search links use the reference number on the agency's search page and may require manual lookup. Enable Pages with GitHub Actions as source, then run the workflow manually. Scheduled runs may be delayed or disabled by GitHub.
