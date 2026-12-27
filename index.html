@@ -19,9 +19,9 @@
     <section class="filters" aria-label="Angebote filtern">
       <div class="search-wrap">
         <label for="search">Suche</label>
-        <input id="search" type="search" placeholder="Firma, Beruf oder Ort …" autocomplete="off">
+        <input id="search" type="search" placeholder="Firma, Beruf, Ort oder Quelle …" autocomplete="off">
       </div>
-      <div class="filter-row">
+      <div class="filter-row filter-row--3">
         <div>
           <label for="area">Berufsbereich</label>
           <select id="area">
@@ -32,6 +32,12 @@
           <label for="city">Ort</label>
           <select id="city">
             <option value="">Alle Orte</option>
+          </select>
+        </div>
+        <div>
+          <label for="source">Quelle</label>
+          <select id="source">
+            <option value="">Alle Quellen</option>
           </select>
         </div>
       </div>
@@ -46,9 +52,24 @@
 
     <section id="jobs" class="jobs-grid" aria-label="Praktikumsangebote"></section>
 
+    <section class="more-portals" aria-label="Weitere Praktikumsportale">
+      <h2>Direktsuche auf weiteren Portalen</h2>
+      <p class="more-portals__desc">
+        Nicht fündig geworden? Diese Portale bieten ebenfalls Schülerpraktika in München und Oberbayern an:
+      </p>
+      <div class="portal-links">
+        <a href="https://www.sprungbrett-bayern.de/" target="_blank" rel="noopener noreferrer">Sprungbrett Bayern ↗</a>
+        <a href="https://www.ihk-lehrstellenboerse.de/" target="_blank" rel="noopener noreferrer">IHK-Lehrstellenbörse ↗</a>
+        <a href="https://www.hwk-muenchen.de/" target="_blank" rel="noopener noreferrer">HWK München &amp; Oberbayern ↗</a>
+        <a href="https://www.aubi-plus.de/praktikum/schuelerpraktikum/" target="_blank" rel="noopener noreferrer">AUBI-plus ↗</a>
+        <a href="https://www.ausbildung.de/schuelerpraktikum/" target="_blank" rel="noopener noreferrer">Ausbildung.de ↗</a>
+        <a href="https://www.azubiyo.de/praktikum/" target="_blank" rel="noopener noreferrer">Azubiyo ↗</a>
+      </div>
+    </section>
+
     <footer class="footer">
       <p>
-        Quelle: Bundesagentur für Arbeit. Berufsbereiche werden anhand von Stichwörtern zugeordnet.
+        Quelle: Bundesagentur für Arbeit (und ggf. weitere angebundene Feeds). Berufsbereiche werden anhand von Stichwörtern zugeordnet.
         Bitte Eignung, Fristen und Verfügbarkeit direkt beim Anbieter prüfen — Suchtreffer sind nicht automatisch bestätigte Schülerpraktika.
       </p>
     </footer>
