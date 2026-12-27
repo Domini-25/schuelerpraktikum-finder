@@ -1,1 +1,26 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Schülerpraktikum Finder</title><link rel="stylesheet" href="style.css"></head><body><main><h1>Schülerpraktikum Finder</h1><p>Praktikumsangebote für Schülerinnen und Schüler in der Region München.</p><label>Suche <input id="search" placeholder="Firma, Ort oder Praktikum"></label><p id="status" role="status">Lade Angebote …</p><section id="jobs"></section><p>Die Angebote stammen aus der Jobsuche der Bundesagentur für Arbeit. Bitte prüfe Eignung, Fristen und Verfügbarkeit auf der Originalseite. Suchtreffer sind nicht automatisch bestätigte Schülerpraktika.</p></main><script src="script.js"></script></body></html>
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Schülerpraktikum Finder</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<main>
+<header><p class="eyebrow">Praktikumssuche · Bayern</p><h1>Schülerpraktikum Finder</h1>
+<p>Finde Praktikumsangebote in der Region München.</p></header>
+<section class="filters" aria-label="Angebote filtern">
+<label>Suche<input id="search" type="search" placeholder="Firma, Beruf oder Ort"></label>
+<div class="filterrow">
+<label>Berufsbereich<select id="area"><option value="">Alle Bereiche</option></select></label>
+<label>Ort<select id="city"><option value="">Alle Orte</option></select></label>
+</div>
+<button id="reset" type="button">Filter zurücksetzen</button>
+</section>
+<p id="status" role="status">Lade Angebote …</p>
+<section id="jobs" aria-label="Praktikumsangebote"></section>
+<footer>Quelle: Bundesagentur für Arbeit. Berufsbereiche werden anhand von Stichwörtern zugeordnet. Bitte Eignung, Fristen und Verfügbarkeit beim Anbieter prüfen. Suchtreffer sind nicht automatisch bestätigte Schülerpraktika.</footer>
+</main>
+</body></html>

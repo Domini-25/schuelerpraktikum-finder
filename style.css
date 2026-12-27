@@ -1,1 +1,26 @@
-*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#18263a;font:16px/1.55 system-ui,sans-serif}main{max-width:900px;margin:auto;padding:28px 18px}h1{line-height:1.15;color:#183b64}input{display:block;width:100%;padding:12px;border:1px solid #8997aa;border-radius:8px;font:inherit}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}.job{background:white;border:1px solid #d6dce5;border-radius:12px;padding:18px}.job h2{font-size:1.15rem;margin:0 0 8px}a{color:#174c89}#status{color:#43556c}
+* { box-sizing: border-box; }
+:root { color-scheme: light; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #20232a; background: #f2f2f7; }
+body { margin: 0; }
+main { max-width: 1080px; margin: auto; padding: 48px 24px; }
+header { margin-bottom: 28px; }
+h1 { font-size: clamp(2rem, 5vw, 3rem); letter-spacing: -.045em; line-height: 1.12; margin: 8px 0 12px; }
+header p, footer, #status { color: #60636d; }
+.eyebrow { color: #315d9d; font-weight: 600; font-size: .9rem; }
+.filters, .job { background: #fff; border: 1px solid #e1e1e7; border-radius: 20px; box-shadow: 0 2px 8px #20232a08; }
+.filters { padding: 20px; }
+label { display: block; font-size: .9rem; font-weight: 600; }
+input, select { display: block; width: 100%; margin-top: 7px; padding: 12px; border: 1px solid #d5d5dd; border-radius: 12px; background: #f7f7fa; color: #20232a; font: inherit; min-height: 46px; }
+.filterrow { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+button { margin-top: 14px; border: 0; border-radius: 10px; padding: 9px 12px; background: #e9f1ff; color: #1754a3; font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid #3978d6; outline-offset: 2px; }
+#status { font-size: .9rem; margin: 22px 2px 12px; }
+#jobs { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(260px,100%),1fr)); gap: 14px; }
+.job { padding: 20px; display: flex; flex-direction: column; align-items: flex-start; }
+.job h2 { font-size: 1.15rem; line-height: 1.35; margin: 10px 0 6px; }
+.job p { color: #60636d; margin: 0 0 14px; }
+.tag { background: #edf2fb; color: #35598b; border-radius: 20px; padding: 4px 10px; font-size: .78rem; }
+.job a { margin-top: auto; color: #1558ae; font-weight: 600; text-decoration: none; }
+.job a:hover { text-decoration: underline; }
+.ref { font-size: .78rem; overflow-wrap: anywhere; }
+footer { margin-top: 30px; font-size: .85rem; line-height: 1.5; }
+@media (max-width: 560px) { main { padding: 24px 14px; } .filterrow { grid-template-columns: 1fr; } }
