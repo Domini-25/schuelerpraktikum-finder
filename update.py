@@ -10,7 +10,7 @@ OUT = pathlib.Path("internships.json")
 now = datetime.datetime.now(datetime.timezone.utc).isoformat()
 headers = {
     "X-API-Key": "jobboerse-jobsuche",
-    "User-Agent": "SchuelerpraktikumFinder/1.0",
+    "User-Agent": "Mozilla/5.0 (compatible; SchuelerpraktikumFinder/1.0)",
 }
 
 CITIES = ["München", "Tegernsee"]
@@ -19,8 +19,18 @@ KEYWORDS = [
     "Schulpraktikum",
     "Berufsorientierungspraktikum",
     "Orientierungspraktikum",
+    "Praktikum",
 ]
-TITLE_FILTER = ["schülerprakt", "schuelerprakt", "schulprakt", "praktikum", "berufsorientier"]
+TITLE_FILTER = [
+    "schülerprakt",
+    "schuelerprakt",
+    "schulprakt",
+    "praktikum",
+    "praktikant",
+    "berufsorientier",
+    "bors",
+    "bogy",
+]
 
 
 def fetch(params):
@@ -30,8 +40,6 @@ def fetch(params):
         return json.load(r)
 
 
-# Search is intentionally limited to the first two pages per city & keyword.
-# Only publish short factual fields; link back to the original search result.
 results = {}
 for city in CITIES:
     for kw in KEYWORDS:
@@ -43,24 +51,27 @@ for city in CITIES:
                     "umkreis": 25,
                     "page": page,
                     "size": 25,
-                    "angebotsart": 1,
                 })
             except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
                 print(f"Warning: failed for {city} / {kw} / page {page}: {exc}")
                 continue
 
-            for job in data.get("stellenangebote", []):
+            raw_jobs = data.get("stellenangebote") or []
+            matched_here = 0
+
+            for job in raw_jobs:
                 ref = job.get("refnr") or job.get("referenznummer")
                 title = job.get("titel") or job.get("stellenangebotsTitel") or ""
                 if not ref or not title:
                     continue
 
+                title_lower = title.lower()
+                if not any(t in title_lower for t in TITLE_FILTER):
+                    continue
+
                 place = job.get("arbeitsort") or {}
                 if not isinstance(place, dict):
                     place = {}
-
-                if not any(t in title.lower() for t in TITLE_FILTER):
-                    continue
 
                 employer = job.get("arbeitgeber") or "Nicht angegeben"
                 results[ref] = {
@@ -72,9 +83,13 @@ for city in CITIES:
                     "url": "https://www.arbeitsagentur.de/jobsuche/suche?was=" + urllib.parse.quote(ref),
                     "checked": now,
                 }
+                matched_here += 1
+
+            print(f"{city} | '{kw}' | p.{page}: raw={len(raw_jobs)}, matched={matched_here}")
 
 if not results:
-    raise RuntimeError("No matching results; keeping previous data for review.")
+    print("No matching results found; keeping previous internships.json unchanged.")
+    raise SystemExit(0)
 
 OUT.write_text(
     json.dumps({"updated": now, "jobs": list(results.values())}, ensure_ascii=False, indent=2),
