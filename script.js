@@ -2,6 +2,7 @@ const $ = id => document.getElementById(id);
 const search = $("search");
 const area = $("area");
 const city = $("city");
+const source = $("source");
 const resetBtn = $("reset");
 const jobsEl = $("jobs");
 const statusEl = $("status");
@@ -31,6 +32,10 @@ function category(j) {
   return groups.find(([, re]) => re.test(text))?.[0] || "Sonstiges / nicht zugeordnet";
 }
 
+function getSource(j) {
+  return j.source || "Bundesagentur für Arbeit";
+}
+
 let data = { updated: null, jobs: [] };
 
 function fillSelect(el, defaultLabel, values) {
@@ -50,16 +55,18 @@ function fillSelect(el, defaultLabel, values) {
 
 function render() {
   const q = norm(search.value.trim());
-  const hasFilters = Boolean(q || area.value || city.value);
+  const hasFilters = Boolean(q || area.value || city.value || source.value);
   resetBtn.hidden = !hasFilters;
 
   const list = data.jobs.filter(j => {
     const cat = category(j);
-    const haystack = norm([j.title, j.company, j.city, j.id, cat].join(" "));
+    const src = getSource(j);
+    const haystack = norm([j.title, j.company, j.city, j.id, cat, src].join(" "));
     return (
       haystack.includes(q) &&
       (!area.value || cat === area.value) &&
-      (!city.value || j.city === city.value)
+      (!city.value || j.city === city.value) &&
+      (!source.value || src === source.value)
     );
   });
 
@@ -69,9 +76,18 @@ function render() {
     const card = document.createElement("article");
     card.className = "job";
 
+    const badges = document.createElement("div");
+    badges.className = "badges";
+
     const tag = document.createElement("span");
     tag.className = "tag";
     tag.textContent = category(j);
+
+    const srcTag = document.createElement("span");
+    srcTag.className = "tag tag--source";
+    srcTag.textContent = getSource(j);
+
+    badges.append(tag, srcTag);
 
     const h = document.createElement("h2");
     h.textContent = j.title || "Ohne Titel";
@@ -90,12 +106,12 @@ function render() {
     const a = document.createElement("a");
     a.className = "cta";
     a.href = j.url || `https://www.arbeitsagentur.de/jobsuche/suche?was=${encodeURIComponent(j.id || "")}`;
-    a.textContent = "Bei der BA ansehen ↗";
+    a.textContent = "Zum Angebot ↗";
     a.target = "_blank";
     a.rel = "noopener noreferrer";
 
     footer.append(ref, a);
-    card.append(tag, h, meta, footer);
+    card.append(badges, h, meta, footer);
     jobsEl.append(card);
   }
 
@@ -103,8 +119,7 @@ function render() {
     ? new Date(data.updated).toLocaleString("de-DE", { dateStyle: "medium", timeStyle: "short" })
     : "noch keine Daten";
 
-  const label = list.length === 1 ? "Treffer" : "Treffer";
-  statusEl.textContent = `${list.length} ${label} · Datenstand: ${updatedText}`;
+  statusEl.textContent = `${list.length} Treffer · Datenstand: ${updatedText}`;
 
   if (!list.length) {
     const empty = document.createElement("div");
@@ -124,10 +139,12 @@ function render() {
 search.addEventListener("input", render);
 area.addEventListener("change", render);
 city.addEventListener("change", render);
+source.addEventListener("change", render);
 resetBtn.addEventListener("click", () => {
   search.value = "";
   area.value = "";
   city.value = "";
+  source.value = "";
   render();
 });
 
@@ -140,6 +157,7 @@ fetch("internships.json", { cache: "no-store" })
     data = { ...d, jobs: Array.isArray(d.jobs) ? d.jobs : [] };
     fillSelect(area, "Alle Bereiche", data.jobs.map(category));
     fillSelect(city, "Alle Orte", data.jobs.map(j => j.city).filter(Boolean));
+    fillSelect(source, "Alle Quellen", data.jobs.map(getSource));
     render();
   })
   .catch(() => {
