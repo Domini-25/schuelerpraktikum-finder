@@ -83,9 +83,10 @@ function render() {
     tag.className = "tag";
     tag.textContent = category(j);
 
+    const srcName = getSource(j);
     const srcTag = document.createElement("span");
     srcTag.className = "tag tag--source";
-    srcTag.textContent = getSource(j);
+    srcTag.textContent = srcName;
 
     badges.append(tag, srcTag);
 
@@ -103,9 +104,13 @@ function render() {
     ref.className = "ref";
     ref.textContent = j.id ? `Ref: ${j.id}` : "Ref: k. A.";
 
+    const isBa = srcName === "Bundesagentur für Arbeit";
+    const baUrl = `https://www.arbeitsagentur.de/jobsuche/suche?was=${encodeURIComponent(j.id || "")}`;
+    const hasDeadDomain = typeof j.url === "string" && j.url.includes("jobsuche.arbeitsagentur.de");
+
     const a = document.createElement("a");
     a.className = "cta";
-    a.href = j.url || `https://www.arbeitsagentur.de/jobsuche/suche?was=${encodeURIComponent(j.id || "")}`;
+    a.href = isBa || !j.url || hasDeadDomain ? baUrl : j.url;
     a.textContent = "Zum Angebot ↗";
     a.target = "_blank";
     a.rel = "noopener noreferrer";
@@ -126,40 +131,4 @@ function render() {
     empty.className = "empty";
     const strong = document.createElement("strong");
     strong.textContent = data.jobs.length ? "Keine passenden Treffer gefunden" : "Aktuell sind keine Angebote geladen";
-    const p = document.createElement("p");
-    p.style.margin = "0";
-    p.textContent = data.jobs.length
-      ? "Versuche einen anderen Suchbegriff oder setze die Filter zurück."
-      : "Bitte später erneut vorbeischauen.";
-    empty.append(strong, p);
-    jobsEl.append(empty);
-  }
-}
-
-search.addEventListener("input", render);
-area.addEventListener("change", render);
-city.addEventListener("change", render);
-source.addEventListener("change", render);
-resetBtn.addEventListener("click", () => {
-  search.value = "";
-  area.value = "";
-  city.value = "";
-  source.value = "";
-  render();
-});
-
-fetch("internships.json", { cache: "no-store" })
-  .then(r => {
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
-    return r.json();
-  })
-  .then(d => {
-    data = { ...d, jobs: Array.isArray(d.jobs) ? d.jobs : [] };
-    fillSelect(area, "Alle Bereiche", data.jobs.map(category));
-    fillSelect(city, "Alle Orte", data.jobs.map(j => j.city).filter(Boolean));
-    fillSelect(source, "Alle Quellen", data.jobs.map(getSource));
-    render();
-  })
-  .catch(() => {
-    statusEl.textContent = "Daten konnten nicht geladen werden. Bitte später erneut versuchen.";
-  });
+    const p
