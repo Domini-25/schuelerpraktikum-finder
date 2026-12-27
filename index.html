@@ -1,26 +1,57 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Schülerpraktikum Finder</title>
-<link rel="stylesheet" href="style.css">
-<script src="script.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Schülerpraktikum Finder · Region München</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
-<main>
-<header><p class="eyebrow">Praktikumssuche · Bayern</p><h1>Schülerpraktikum Finder</h1>
-<p>Finde Praktikumsangebote in der Region München.</p></header>
-<section class="filters" aria-label="Angebote filtern">
-<label>Suche<input id="search" type="search" placeholder="Firma, Beruf oder Ort"></label>
-<div class="filterrow">
-<label>Berufsbereich<select id="area"><option value="">Alle Bereiche</option></select></label>
-<label>Ort<select id="city"><option value="">Alle Orte</option></select></label>
-</div>
-<button id="reset" type="button">Filter zurücksetzen</button>
-</section>
-<p id="status" role="status">Lade Angebote …</p>
-<section id="jobs" aria-label="Praktikumsangebote"></section>
-<footer>Quelle: Bundesagentur für Arbeit. Berufsbereiche werden anhand von Stichwörtern zugeordnet. Bitte Eignung, Fristen und Verfügbarkeit beim Anbieter prüfen. Suchtreffer sind nicht automatisch bestätigte Schülerpraktika.</footer>
-</main>
-</body></html>
+  <div class="bg-glow" aria-hidden="true"></div>
+  <main class="container">
+    <header class="hero">
+      <span class="eyebrow">Praktikumssuche · Bayern</span>
+      <h1>Schülerpraktikum Finder</h1>
+      <p class="subtitle">Finde aktuelle Praktikumsangebote in der Region München und am Tegernsee.</p>
+    </header>
+
+    <section class="filters" aria-label="Angebote filtern">
+      <div class="search-wrap">
+        <label for="search">Suche</label>
+        <input id="search" type="search" placeholder="Firma, Beruf oder Ort …" autocomplete="off">
+      </div>
+      <div class="filter-row">
+        <div>
+          <label for="area">Berufsbereich</label>
+          <select id="area">
+            <option value="">Alle Bereiche</option>
+          </select>
+        </div>
+        <div>
+          <label for="city">Ort</label>
+          <select id="city">
+            <option value="">Alle Orte</option>
+          </select>
+        </div>
+      </div>
+      <div class="filter-actions">
+        <button id="reset" type="button" class="btn-secondary" hidden>Filter zurücksetzen</button>
+      </div>
+    </section>
+
+    <div class="toolbar">
+      <p id="status" role="status" aria-live="polite">Lade Angebote …</p>
+    </div>
+
+    <section id="jobs" class="jobs-grid" aria-label="Praktikumsangebote"></section>
+
+    <footer class="footer">
+      <p>
+        Quelle: Bundesagentur für Arbeit. Berufsbereiche werden anhand von Stichwörtern zugeordnet.
+        Bitte Eignung, Fristen und Verfügbarkeit direkt beim Anbieter prüfen — Suchtreffer sind nicht automatisch bestätigte Schülerpraktika.
+      </p>
+    </footer>
+  </main>
+</body>
+</html>
