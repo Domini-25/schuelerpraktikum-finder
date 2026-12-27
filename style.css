@@ -43,10 +43,7 @@ body {
   padding: 56px 24px 64px;
 }
 
-/* Header */
-.hero {
-  margin-bottom: 32px;
-}
+.hero { margin-bottom: 32px; }
 
 .eyebrow {
   display: inline-block;
@@ -75,7 +72,6 @@ h1 {
   max-width: 60ch;
 }
 
-/* Filters */
 .filters {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -92,8 +88,7 @@ label {
   margin-bottom: 6px;
 }
 
-input,
-select {
+input, select {
   width: 100%;
   min-height: 46px;
   padding: 10px 14px;
@@ -105,13 +100,9 @@ select {
   transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 
-input:hover,
-select:hover {
-  border-color: #c5cde0;
-}
+input:hover, select:hover { border-color: #c5cde0; }
 
-input:focus,
-select:focus {
+input:focus, select:focus {
   outline: none;
   background: var(--surface);
   border-color: var(--accent);
@@ -120,9 +111,13 @@ select:focus {
 
 .filter-row {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, 1fr);
   gap: 14px;
   margin-top: 14px;
+}
+
+.filter-row--3 {
+  grid-template-columns: repeat(3, 1fr);
 }
 
 .filter-actions {
@@ -150,16 +145,10 @@ select:focus {
   border-color: #bfdbfe;
 }
 
-.btn-secondary[hidden] {
-  display: none;
-}
+.btn-secondary[hidden] { display: none; }
 
-:focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 2px;
-}
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
 
-/* Status toolbar */
 .toolbar {
   display: flex;
   align-items: center;
@@ -167,13 +156,8 @@ select:focus {
   margin: 26px 2px 14px;
 }
 
-#status {
-  margin: 0;
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
+#status { margin: 0; font-size: 0.9rem; color: var(--text-muted); }
 
-/* Job grid & cards */
 .jobs-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr));
@@ -198,14 +182,25 @@ select:focus {
   border-color: #cfd8ea;
 }
 
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
 .tag {
   display: inline-block;
   padding: 4px 10px;
   border-radius: 999px;
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   font-weight: 600;
   background: var(--accent-soft);
   color: var(--accent);
+}
+
+.tag--source {
+  background: var(--surface-muted);
+  color: var(--text-muted);
 }
 
 .job h2 {
@@ -253,12 +248,8 @@ select:focus {
   white-space: nowrap;
 }
 
-.cta:hover {
-  color: var(--accent-hover);
-  text-decoration: underline;
-}
+.cta:hover { color: var(--accent-hover); text-decoration: underline; }
 
-/* Empty state */
 .empty {
   grid-column: 1 / -1;
   background: var(--surface);
@@ -276,25 +267,68 @@ select:focus {
   margin-bottom: 4px;
 }
 
-/* Footer */
-.footer {
+/* More portals section */
+.more-portals {
   margin-top: 40px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  box-shadow: var(--shadow-sm);
+}
+
+.more-portals h2 {
+  font-size: 1.1rem;
+  margin: 0 0 6px;
+}
+
+.more-portals__desc {
+  margin: 0 0 16px;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+}
+
+.portal-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.portal-links a {
+  display: inline-flex;
+  align-items: center;
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface-muted);
+  color: var(--text);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.portal-links a:hover {
+  background: var(--accent-soft);
+  border-color: #bfdbfe;
+  color: var(--accent);
+}
+
+.footer {
+  margin-top: 32px;
   padding-top: 20px;
   border-top: 1px solid var(--border);
   color: var(--text-muted);
   font-size: 0.84rem;
 }
 
-.footer p {
-  margin: 0;
-  max-width: 75ch;
+.footer p { margin: 0; max-width: 75ch; }
+
+@media (max-width: 720px) {
+  .filter-row--3 { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 600px) {
-  .container {
-    padding: 32px 16px 48px;
-  }
-  .filter-row {
-    grid-template-columns: 1fr;
-  }
+  .container { padding: 32px 16px 48px; }
+  .filter-row { grid-template-columns: 1fr; }
 }
